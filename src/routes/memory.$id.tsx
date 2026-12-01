@@ -24,11 +24,11 @@ export const Route = createFileRoute("/memory/$id")({
   },
   head: ({ loaderData }) => {
     const m = loaderData?.saved?.memory;
-    const title = m ? `${m.nameA} & ${m.nameB} — The day we met` : "A memory — DOVE";
+    const title = m ? `${m.nameA} & ${m.nameB} — The day we met` : "A memory — Dove";
     return {
       meta: [
         { title },
-        { name: "description", content: m ? `${m.nameA} and ${m.nameB} met on ${formatDate(m.date)} in ${m.place}.` : "A keepsake made with DOVE." },
+        { name: "description", content: m ? `${m.nameA} and ${m.nameB} met on ${formatDate(m.date)} in ${m.place}.` : "A keepsake made with Dove." },
         { property: "og:title", content: title },
         { property: "og:type", content: "website" },
         { name: "robots", content: "noindex" },
@@ -68,7 +68,7 @@ function MemoryPage() {
     );
   }
 
-  const { memory, template } = saved;
+  const { memory, template, photos } = saved;
 
   const download = async () => {
     const node = cardRef.current;
@@ -100,7 +100,7 @@ function MemoryPage() {
         </div>
 
         <div className="dv-memory-card">
-          <Keepsake memory={memory} template={template} cardRef={cardRef} />
+          <Keepsake memory={memory} template={template} photos={photos} cardRef={cardRef} />
           <button type="button" className="dv-btn dv-btn--primary" onClick={download} disabled={busy}>
             {busy ? <LoaderCircle className="dv-spin" size={20} /> : <Download size={20} />}
             {busy ? "Developing…" : "Download keepsake"}
@@ -126,7 +126,7 @@ function MemoryPage() {
 
         <section className="dv-final dv-final--inline">
           <h2>Have a day worth keeping?</h2>
-          <CreateButton variant="light">Make your own memory</CreateButton>
+          <CreateButton variant="light">Create another memory</CreateButton>
         </section>
       </div>
     </StudioShell>

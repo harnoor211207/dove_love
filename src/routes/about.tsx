@@ -5,9 +5,9 @@ import { FinalCTA } from "@/components/dove/sections";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "Our story — DOVE" },
-      { name: "description", content: "DOVE is a digital keepsake studio for the beautiful details of the day you first met." },
-      { property: "og:title", content: "Our story — DOVE" },
+      { title: "Our story — Dove" },
+      { name: "description", content: "Dove is a digital keepsake studio for the beautiful details of the day you first met." },
+      { property: "og:title", content: "Our story — Dove" },
       { property: "og:description", content: "We believe the smallest details are often the ones worth keeping." },
       { property: "og:type", content: "website" },
     ],
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/about")({
       </div>
       <div className="dv-prose">
         <p>A shared table. A missed train. A friend of a friend. The days that become our favourite stories rarely announce themselves.</p>
-        <p>DOVE is a keepsake studio for those beginnings: a place for the names, the little details, and the things we noticed before we knew.</p>
+        <p>Dove is a keepsake studio for those beginnings: a place for the names, the little details, and the things we noticed before we knew.</p>
         <p>Not grand gestures. Just a beautiful reminder of where your story started.</p>
       </div>
       <FinalCTA />

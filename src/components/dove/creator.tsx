@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
-import { Download, LoaderCircle, Share2, Sparkles } from "lucide-react";
+import { Download, LoaderCircle, RotateCcw, Share2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Keepsake } from "./keepsake";
 import { FirstImpressionReveal } from "./reveal";
+import { PhotoField } from "./photo-field";
 import { SharePanel } from "./share-panel";
 import { downloadDataUrl, renderCardPng, warmFontCache } from "@/lib/export-png";
 import { saveMemory } from "@/lib/memory-api";
@@ -17,11 +18,14 @@ import {
   shareUrl,
   validateMemory,
   withPlaceholders,
+  coercePhoto,
   type Memory,
+  type Photos,
   type Template,
 } from "@/lib/memory";
 
 const DRAFT_KEY = "dove:draft:v1";
+const PHOTO_KEY = "dove:photos:v1";
 const todayIso = () => new Date().toISOString().slice(0, 10);
 
 type Phase = "idle" | "working";
@@ -44,7 +48,9 @@ const trimMemory = (m: Memory): Memory => ({
 
 export function Creator({ initialTemplate }: { initialTemplate?: Template | undefined }) {
   const [memory, setMemory] = useState<Memory>(emptyMemory);
-  const [template, setTemplate] = useState<Template>(initialTemplate ?? "editorial");
+  const [template, setTemplate] = useState<Template>(initialTemplate ?? "letter");
+  const [photos, setPhotos] = useState<Photos>({});
+  const [confirmReset, setConfirmReset] = useState(false);
   const [touched, setTouched] = useState<Partial<Record<keyof Memory, boolean>>>({});
   const [submitted, setSubmitted] = useState(false);
   const [download, setDownload] = useState<Phase>("idle");
@@ -61,6 +67,11 @@ export function Creator({ initialTemplate }: { initialTemplate?: Template | unde
         const draft = JSON.parse(raw) as { memory?: Partial<Memory>; template?: unknown };
         if (draft.memory) setMemory((current) => ({ ...current, ...pickStrings(draft.memory!) }));
         if (!initialTemplate && isTemplate(draft.template)) setTemplate(draft.template);
+      }
+      const rawPhotos = window.localStorage.getItem(PHOTO_KEY);
+      if (rawPhotos) {
+        const p = JSON.parse(rawPhotos) as { a?: unknown; b?: unknown };
+        setPhotos({ a: coercePhoto(p.a), b: coercePhoto(p.b) });
       }
     } catch {
       /* private mode or corrupt draft: start fresh */
@@ -79,9 +90,19 @@ export function Creator({ initialTemplate }: { initialTemplate?: Template | unde
     }
   }, [memory, template]);
 
+  useEffect(() => {
+    if (!hydrated.current) return;
+    try {
+      if (photos.a || photos.b) window.localStorage.setItem(PHOTO_KEY, JSON.stringify(photos));
+      else window.localStorage.removeItem(PHOTO_KEY);
+    } catch {
+      /* photos too large for storage — they still work for this session */
+    }
+  }, [photos]);
+
   const errors = useMemo(() => validateMemory(memory), [memory]);
   const preview = useMemo(() => withPlaceholders(memory), [memory]);
-  const snapshot = JSON.stringify({ memory: trimMemory(memory), template });
+  const snapshot = JSON.stringify({ memory: trimMemory(memory), template, photos });
   const stale = shared !== null && shared.snapshot !== snapshot;
 
   const set = (key: keyof Memory) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -121,7 +142,7 @@ export function Creator({ initialTemplate }: { initialTemplate?: Template | unde
     setSaving("working");
     try {
       const clean = trimMemory(memory);
-      const { id, stored } = await saveMemory({ memory: clean, template });
+      const { id, stored } = await saveMemory({ memory: clean, template, photos });
       setShared({ url: shareUrl(window.location.origin, id), snapshot, stored });
       toast.success("Your memory page is ready.");
       window.setTimeout(() => document.getElementById("share-section")?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
@@ -131,6 +152,22 @@ export function Creator({ initialTemplate }: { initialTemplate?: Template | unde
     } finally {
       setSaving("idle");
     }
+  };
+
+  const reset = () => {
+    if (!confirmReset) {
+      setConfirmReset(true);
+      window.setTimeout(() => setConfirmReset(false), 3500);
+      return;
+    }
+    setConfirmReset(false);
+    setMemory(emptyMemory);
+    setPhotos({});
+    setTouched({});
+    setSubmitted(false);
+    setShared(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    toast.success("A fresh page — start a new memory.");
   };
 
   const fillExample = () => {
@@ -176,7 +213,18 @@ export function Creator({ initialTemplate }: { initialTemplate?: Template | unde
 
           <fieldset className="dv-group">
             <legend>
-              <span>02</span> When &amp; where
+              <span>02</span> Your photos
+            </legend>
+            <p className="dv-group-note">One of each of you. They appear in every design and in the downloaded card.</p>
+            <div className="dv-two">
+              <PhotoField label="Photo of you" name={memory.nameA.trim()} photo={photos.a} onChange={(a) => setPhotos((p) => ({ ...p, a }))} />
+              <PhotoField label="Photo of them" name={memory.nameB.trim()} photo={photos.b} onChange={(b) => setPhotos((p) => ({ ...p, b }))} />
+            </div>
+          </fieldset>
+
+          <fieldset className="dv-group">
+            <legend>
+              <span>03</span> When &amp; where
             </legend>
             <div className="dv-two">
               <Field id="date" label="The day you met" error={errorFor("date")}>
@@ -192,7 +240,7 @@ export function Creator({ initialTemplate }: { initialTemplate?: Template | unde
 
           <fieldset className="dv-group">
             <legend>
-              <span>03</span> First impressions
+              <span>04</span> First impressions
             </legend>
             <Field id="impressionA" label={`${memory.nameA.trim() || "Your"}${memory.nameA.trim() ? "’s" : ""} first impression of ${memory.nameB.trim() || "them"}`}
               error={errorFor("impressionA")} count={[memory.impressionA.length, LIMITS.impression]}>
@@ -208,7 +256,7 @@ export function Creator({ initialTemplate }: { initialTemplate?: Template | unde
 
           <fieldset className="dv-group">
             <legend>
-              <span>04</span> A line to keep
+              <span>05</span> A line to keep
             </legend>
             <Field id="quote" label="A quote or sentence that sums it up" error={errorFor("quote")} count={[memory.quote.length, LIMITS.quote]}>
               <textarea id="f-quote" rows={2} value={memory.quote} onChange={set("quote")} onBlur={blur("quote")}
@@ -218,7 +266,7 @@ export function Creator({ initialTemplate }: { initialTemplate?: Template | unde
 
           <fieldset className="dv-group">
             <legend>
-              <span>05</span> Choose a design
+              <span>06</span> Choose a design
             </legend>
             <div className="dv-templates" role="radiogroup" aria-label="Keepsake template">
               {TEMPLATES.map((t) => (
@@ -231,9 +279,14 @@ export function Creator({ initialTemplate }: { initialTemplate?: Template | unde
             </div>
           </fieldset>
 
-          <button type="button" className="dv-link dv-link--button" onClick={fillExample}>
-            <Sparkles size={18} /> Fill in an example to see how it looks
-          </button>
+          <div className="dv-form-foot">
+            <button type="button" className="dv-link dv-link--button" onClick={fillExample}>
+              <Sparkles size={18} /> Fill in an example
+            </button>
+            <button type="button" className="dv-link dv-link--button dv-link--muted" onClick={reset}>
+              <RotateCcw size={18} /> {confirmReset ? "Click again to clear everything" : "Start a new memory"}
+            </button>
+          </div>
         </form>
 
         <aside className="dv-preview-col" aria-label="Live preview">
@@ -243,7 +296,9 @@ export function Creator({ initialTemplate }: { initialTemplate?: Template | unde
               <span>{TEMPLATES.find((t) => t.id === template)?.name}</span>
             </div>
             <div className="dv-preview-stage">
-              <Keepsake memory={preview} template={template} cardRef={cardRef} />
+              <div key={template} className="dv-swap">
+                <Keepsake memory={preview} template={template} photos={photos} cardRef={cardRef} />
+              </div>
             </div>
             <div className="dv-actions">
               <button type="button" className="dv-btn dv-btn--primary" onClick={onDownload} disabled={download === "working"}>
@@ -255,7 +310,7 @@ export function Creator({ initialTemplate }: { initialTemplate?: Template | unde
                 {saving === "working" ? "Saving…" : "Save & share"}
               </button>
             </div>
-            <p className="dv-fineprint">Exports a crisp 2160 × 2700 PNG of just the card.</p>
+            <p className="dv-fineprint">Downloads a crisp 2160 × 2700 PNG of just the card — photos included.</p>
           </div>
         </aside>
       </div>
@@ -285,7 +340,12 @@ export function Creator({ initialTemplate }: { initialTemplate?: Template | unde
             <SharePanel
               url={shared.url}
               {...(shared.stored === "link"
-                ? { note: "Demo mode: this memory is stored inside the link itself, so it works anywhere without a database. Connect Supabase for shorter links." }
+                ? {
+                    note:
+                      photos.a || photos.b
+                        ? "This link carries your memory inside it, so it opens on any device — but photos are too large for a link, so the page shows decorative portraits instead. Your downloaded PNG includes both photos."
+                        : "This link carries your memory inside it, so it opens on any device without a database.",
+                  }
                 : {})}
             />
           </>

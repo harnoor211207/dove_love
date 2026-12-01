@@ -5,9 +5,9 @@ import { FinalCTA, TemplateGallery } from "@/components/dove/sections";
 export const Route = createFileRoute("/templates")({
   head: () => ({
     meta: [
-      { title: "Templates — DOVE" },
-      { name: "description", content: "Editorial, Polaroid, Film and Minimal: four distinct ways to keep the day you met." },
-      { property: "og:title", content: "Templates — DOVE" },
+      { title: "Templates — Dove" },
+      { name: "description", content: "Eight hand-made keepsake designs, from Love Letter to Midnight Romance." },
+      { property: "og:title", content: "Templates — Dove" },
       { property: "og:description", content: "Every memory has its own style." },
       { property: "og:type", content: "website" },
     ],
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/templates")({
       <div className="dv-page-intro">
         <p className="dv-eyebrow">The collection</p>
         <h1>Find a home for your memory.</h1>
-        <p className="dv-lede">Four compositions, one unforgettable beginning. Choose one to start creating.</p>
+        <p className="dv-lede">Eight compositions, one unforgettable beginning. Choose one to start creating — you can switch any time.</p>
       </div>
       <TemplateGallery full />
       <FinalCTA />

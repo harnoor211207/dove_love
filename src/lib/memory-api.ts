@@ -63,7 +63,7 @@ export const saveMemoryFn = createServerFn({ method: "POST" })
       const res = await fetch(db.endpoint, {
         method: "POST",
         headers: { ...db.headers, Prefer: "return=minimal" },
-        body: JSON.stringify({ id, data: { ...data.memory, template: data.template } }),
+        body: JSON.stringify({ id, data: { ...data.memory, template: data.template, photos: data.photos ?? null } }),
       });
       if (!res.ok) {
         console.error("Supabase insert failed", res.status);
@@ -98,12 +98,16 @@ export const getMemoryFn = createServerFn({ method: "GET" })
     }
   });
 
-/** Saves to the database when configured, otherwise returns a self-contained id. Never throws. */
+/**
+ * Saves to the database when configured (photos included), otherwise returns a
+ * self-contained id that carries the text and template (photos are too large for a URL).
+ * Never throws.
+ */
 export async function saveMemory(
   saved: SavedMemory,
 ): Promise<{ id: string; stored: "database" | "link" }> {
   try {
-    const result = await saveMemoryFn({ data: { ...saved.memory, template: saved.template } });
+    const result = await saveMemoryFn({ data: { ...saved.memory, template: saved.template, photos: saved.photos ?? null } });
     if (result.status === "saved") return { id: result.id, stored: "database" };
   } catch (error) {
     console.warn("Falling back to a self-contained link", error);

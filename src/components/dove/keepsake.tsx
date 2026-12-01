@@ -116,6 +116,7 @@ export function KeepsakeCard({
   const pa = photos.a;
   const pb = photos.b;
   const ini = (s: string) => (s.trim()[0] ?? "").toUpperCase();
+  const first = (s: string) => (s.trim().length > 14 ? (s.trim().split(/\s+/)[0] ?? s) : s.trim());
 
   return (
     <div
@@ -155,20 +156,20 @@ export function KeepsakeCard({
             <path d="M-140 0 H-28 M28 0 H140" stroke="#b08a5a" strokeWidth={1.2} />
             <HeartShape size={22} fill="#b5532f" />
           </Deco>
-          <Fit min={19} max={34} className="lt-body" box={at(130, 756, 820, 372)}>
+          <Fit min={21} max={34} className="lt-body" box={at(120, 748, 840, 392)}>
             <p className="lt-para">
               <span className="lt-label">
                 {m.nameA}, on first seeing {m.nameB}
               </span>
               {m.impressionA}
-              <span className="lt-sign">— {m.nameA}</span>
+              <span className="lt-sign">— {first(m.nameA)}</span>
             </p>
             <p className="lt-para">
               <span className="lt-label">
                 {m.nameB}, on first seeing {m.nameA}
               </span>
               {m.impressionB}
-              <span className="lt-sign">— {m.nameB}</span>
+              <span className="lt-sign">— {first(m.nameB)}</span>
             </p>
           </Fit>
           <Fit min={22} max={40} className="lt-ps" box={at(210, 1146, 660, 120)}>
@@ -193,14 +194,14 @@ export function KeepsakeCard({
       {template === "polaroid" && (
         <>
           <div className="po-wash" />
-          <Deco style={at(760, 1010, 380, 380)}>
-            <g transform="translate(40 180) rotate(-28)">
-              <Bouquet palette="blush" scale={1.1} />
+          <Deco style={at(820, 1080, 380, 380)}>
+            <g transform="translate(70 200) rotate(-32)">
+              <Bouquet palette="blush" scale={1.0} />
             </g>
           </Deco>
-          <Deco style={at(-60, -40, 300, 300)}>
-            <g transform="translate(80 80) rotate(150)">
-              <Bouquet palette="blush" scale={0.75} />
+          <Deco style={at(-90, -90, 300, 300)} className="po-corner">
+            <g transform="translate(80 80) rotate(140)">
+              <Bouquet palette="blush" scale={0.7} />
             </g>
           </Deco>
           <Fit min={44} max={112} className="po-names" box={at(110, 58, 860, 172)}>
@@ -242,7 +243,7 @@ export function KeepsakeCard({
               {m.impressionB}
             </Fit>
           </div>
-          <Fit min={22} max={40} className="po-quote" box={at(140, 1236, 800, 90)}>
+          <Fit min={22} max={40} className="po-quote" box={at(130, 1236, 740, 92)}>
             “{m.quote}”
           </Fit>
         </>
@@ -262,7 +263,7 @@ export function KeepsakeCard({
               <Fern len={500} color="#9aa57f" />
             </g>
           </Deco>
-          <Deco style={at(830, 40, 220, 220)}>
+          <Deco style={at(880, 0, 220, 220)}>
             <g transform="translate(10 0) rotate(20)">
               <Daisy r={46} color="#fbf4e4" center="#d6a54a" />
             </g>
@@ -281,7 +282,7 @@ export function KeepsakeCard({
           <div className="pf-kicker" style={at(0, 70, 1080, 30)}>
             Herbarium · The day we met
           </div>
-          <Fit min={40} max={92} className="pf-names" box={at(170, 104, 740, 160)}>
+          <Fit min={40} max={92} className="pf-names" box={at(180, 104, 720, 162)}>
             <Names a={m.nameA} b={m.nameB} />
           </Fit>
 
@@ -461,17 +462,17 @@ export function KeepsakeCard({
               <b>{year || "Our story"}</b>
             </div>
           </div>
-          <Fit min={80} max={128} className="cn-title" box={at(40, 728, 1000, 150)}>
+          <Fit min={80} max={122} className="cn-title" box={at(40, 726, 1000, 136)}>
             The Day We Met
           </Fit>
-          <Fit min={21} max={38} className="cn-tag" box={at(140, 880, 800, 104)}>
+          <Fit min={21} max={36} className="cn-tag" box={at(130, 864, 820, 100)}>
             “{m.quote}”
           </Fit>
-          <Fit min={18} max={30} className="cn-review" box={at(90, 1000, 430, 212)}>
-            <span className="cn-stars">★★★★★</span>“{m.impressionA}”<span className="cn-by">— {m.nameA}</span>
+          <Fit min={20} max={30} className="cn-review" box={at(90, 980, 430, 236)}>
+            <span className="cn-stars">★★★★★</span>“{m.impressionA}”<span className="cn-by">— {first(m.nameA)}</span>
           </Fit>
-          <Fit min={18} max={30} className="cn-review" box={at(560, 1000, 430, 212)}>
-            <span className="cn-stars">★★★★★</span>“{m.impressionB}”<span className="cn-by">— {m.nameB}</span>
+          <Fit min={20} max={30} className="cn-review" box={at(560, 980, 430, 236)}>
+            <span className="cn-stars">★★★★★</span>“{m.impressionB}”<span className="cn-by">— {first(m.nameB)}</span>
           </Fit>
           <Fit min={16} max={22} className="cn-credits" box={at(90, 1228, 900, 64)}>
             In cinemas {long} · Filmed on location at {m.place}

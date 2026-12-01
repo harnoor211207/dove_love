@@ -5,9 +5,9 @@ import { FinalCTA, FirstImpressions, Steps } from "@/components/dove/sections";
 export const Route = createFileRoute("/experience")({
   head: () => ({
     meta: [
-      { title: "The experience — DOVE" },
+      { title: "The experience — Dove" },
       { name: "description", content: "Remember the day, make it yours, keep it forever. See how a first meeting becomes a keepsake." },
-      { property: "og:title", content: "The experience — DOVE" },
+      { property: "og:title", content: "The experience — Dove" },
       { property: "og:description", content: "From an ordinary day to a beautiful keepsake." },
       { property: "og:type", content: "website" },
     ],

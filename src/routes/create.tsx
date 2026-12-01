@@ -8,9 +8,9 @@ export const Route = createFileRoute("/create")({
     isTemplate(search["template"]) ? { template: search["template"] } : {},
   head: () => ({
     meta: [
-      { title: "Create your memory — DOVE" },
+      { title: "Create your memory — Dove" },
       { name: "description", content: "Write down the day you met, choose a design, and download or share your keepsake." },
-      { property: "og:title", content: "Create your memory — DOVE" },
+      { property: "og:title", content: "Create your memory — Dove" },
       { property: "og:type", content: "website" },
     ],
   }),
