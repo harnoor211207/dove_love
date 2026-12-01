@@ -1,4 +1,5 @@
 import cafeImage from '@/assets/cafe-memory.jpg';
+import { Flower2 } from 'lucide-react';
 export type Template = 'editorial' | 'polaroid' | 'film' | 'minimal';
 export interface Memory { names: string; date: string; location: string; impression: string; }
 export const sampleMemory: Memory = { names: 'Eleanor & James', date: '2024-09-14', location: 'A little café in Paris', impression: '“You had the kindest eyes.”' };
@@ -12,6 +13,7 @@ export function displayDate(value: string) { const date = new Date(`${value}T12:
 export function Keepsake({ template = 'editorial', memory = sampleMemory }: { template?: Template; memory?: Memory }) {
  return <article className={`keepsake paper ${template}`} aria-label={`${memory.names} keepsake`}>
   <div className="card-top"><span>A moment, kept.</span><span>{displayDate(memory.date)}</span></div>
+  <div className="card-ornament" aria-hidden="true"><Flower2 /></div>
   <div className="card-eyebrow">The day we first met</div>
   <h3 className="card-names">{memory.names}</h3><div className="card-location">{memory.location}</div>
   <img className="card-photo" src={cafeImage} alt="Two coffees by a sunlit Parisian café window" loading="lazy" width={1200} height={912} />

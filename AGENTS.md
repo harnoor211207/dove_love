@@ -32,3 +32,4 @@ use the editor.
 ## Application architecture
 - Keep shared DOVE navigation, keepsake previews, and the client-only creator in focused components; content routes reuse these to maintain a consistent studio experience.
 - Keepsake creation is an ephemeral browser workflow with high-resolution PNG downloads, not persisted personal data; this keeps the requested landing experience independent of accounts or a database.
+- Keep stationery colours and shadows in global semantic tokens, with light-paper ink independent of site theme; shared previews and PNG exports must retain the same legible finish.

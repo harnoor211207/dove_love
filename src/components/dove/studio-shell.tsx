@@ -48,10 +48,13 @@ export function StudioShell({ children }: { children: ReactNode }) {
  useEffect(() => {
   const observer = new IntersectionObserver(entries => {
    for (const entry of entries) {
-    if (entry.isIntersecting) { entry.target.classList.add('reveal'); observer.unobserve(entry.target); }
+    if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
    }
   }, { threshold: 0.15 });
-  document.querySelectorAll('.step, .template-item, .notes-section, .final-cta').forEach(element => observer.observe(element));
+  document.querySelectorAll('.step, .template-item, .notes-section, .final-cta').forEach(element => {
+   if (element.getBoundingClientRect().top >= window.innerHeight) element.classList.add('scroll-reveal');
+   observer.observe(element);
+  });
   return () => observer.disconnect();
  }, []);
  const create = (value?: Template) => { setTemplate(value ?? 'editorial'); setOpen(true); };

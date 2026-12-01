@@ -9,9 +9,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        studio: "bg-primary text-primary-foreground rounded-full hover:bg-primary/90 shadow-sm",
-        quiet: "bg-transparent text-foreground rounded-full hover:bg-secondary",
-        collection: "w-full h-auto p-0 bg-transparent text-foreground rounded-none whitespace-normal text-left block hover:text-primary",
+        studio: "studio-button bg-primary text-primary-foreground rounded-full hover:bg-primary/90 shadow-sm",
+        quiet: "quiet-button bg-transparent text-foreground rounded-full hover:bg-secondary",
+        collection: "collection-button w-full h-auto p-0 bg-transparent text-foreground rounded-none whitespace-normal text-left block hover:text-primary",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
