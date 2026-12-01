@@ -11,6 +11,10 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import doveCss from "../dove.css?url";
+import cardCss from "../card.css?url";
+import { FONT_CSS_URL } from "@/lib/fonts";
+import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -81,9 +85,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "DOVE — A moment, kept." },
+      { title: "Dove — The day we met, kept." },
       { name: "description", content: "A digital keepsake studio for the day you first met." },
-      { property: "og:title", content: "DOVE — A moment, kept." },
+      { property: "og:title", content: "Dove — The day we met, kept." },
       { property: "og:description", content: "Beautifully personal keepsakes for the beginnings you never planned." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -91,11 +95,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;450;500;600&family=Caveat:wght@400;500&display=swap" },
+      { rel: "stylesheet", href: FONT_CSS_URL },
       {
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "stylesheet", href: doveCss },
+      { rel: "stylesheet", href: cardCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -126,6 +132,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <Toaster position="bottom-center" />
     </QueryClientProvider>
   );
 }

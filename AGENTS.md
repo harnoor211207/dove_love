@@ -31,5 +31,6 @@ use the editor.
 
 ## Application architecture
 - Keep shared DOVE navigation, keepsake previews, and the client-only creator in focused components; content routes reuse these to maintain a consistent studio experience.
-- Keepsake creation is an ephemeral browser workflow with high-resolution PNG downloads, not persisted personal data; this keeps the requested landing experience independent of accounts or a database.
+- Keepsake creation runs in the browser (live preview, 2160×2700 PNG export). Saving is optional: `src/lib/memory-api.ts` stores to Supabase REST when `SUPABASE_URL` + a key are set, and otherwise packs the memory into the share link itself (`/memory/s_…`), so the app never depends on a database being available.
+- The card is always laid out on a fixed 1080×1350 canvas (`KeepsakeCard`) and scaled with CSS for display; PNG export captures that unscaled element.
 - Keep stationery colours and shadows in global semantic tokens, with light-paper ink independent of site theme; shared previews and PNG exports must retain the same legible finish.

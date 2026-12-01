@@ -1,0 +1,928 @@
+/* =====================================================================
+   Keepsake cards — fixed 1080 × 1350 canvas (see keepsake.tsx).
+   Fonts: Pinyon Script (script names), Playfair Display (display names),
+   Cinzel (poster billing), Cormorant Garamond (letters & quotes),
+   Caveat (handwriting), DM Sans (labels).
+   ===================================================================== */
+
+.dv-scaled {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1080 / 1350;
+  overflow: hidden;
+}
+.dv-scaled-inner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1350px;
+  transform-origin: top left;
+}
+
+.dv-card {
+  position: relative;
+  overflow: hidden;
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: #2a1b14;
+  text-align: left;
+  line-height: 1.3;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+}
+.dv-card *,
+.dv-card *::before,
+.dv-card *::after {
+  box-sizing: border-box;
+  letter-spacing: inherit;
+}
+.dv-card p {
+  margin: 0;
+}
+.dv-card .dv-deco {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+.dv-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- measured text boxes ---- */
+.fit {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.25;
+}
+.fit-i {
+  width: 100%;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.fit-break .fit-i {
+  overflow-wrap: anywhere;
+}
+.nm-block {
+  display: block;
+}
+.amp {
+  font-style: italic;
+}
+
+/* ---- portraits (photo or botanical monogram) ---- */
+.dv-portrait {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+  background: #efd9cc;
+}
+.dv-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dv-portrait-art {
+  position: absolute;
+  inset: 0;
+}
+.dv-portrait-art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dv-portrait-mono {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12%;
+  text-align: center;
+  font-family: "Pinyon Script", "Playfair Display", cursive;
+  font-size: 48cqh;
+  line-height: 1;
+}
+.dv-portrait--blush {
+  background: radial-gradient(circle at 30% 25%, #fbe9e1, #f0cfc3 70%);
+}
+.dv-portrait--blush .dv-portrait-mono {
+  color: #b35a46;
+}
+.dv-portrait--terra {
+  background: radial-gradient(circle at 30% 25%, #f6e6d3, #e6c8aa 75%);
+}
+.dv-portrait--terra .dv-portrait-mono {
+  color: #8f3f22;
+}
+.dv-portrait--night {
+  background: radial-gradient(circle at 35% 30%, #6a2434, #3f1220 75%);
+}
+.dv-portrait--night .dv-portrait-mono {
+  color: #f3cfc7;
+}
+.dv-portrait--pressed {
+  background: radial-gradient(circle at 30% 25%, #f8f1e2, #eadfc7 75%);
+}
+.dv-portrait--pressed .dv-portrait-mono {
+  color: #8c6a4f;
+}
+
+/* =========================== Love Letter =========================== */
+.dv-card--letter {
+  background: #f7eddc;
+}
+.lt-paper {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, rgba(150, 110, 70, 0.035) 0 1px, transparent 1px 7px);
+}
+.lt-paper::after {
+  content: "";
+  position: absolute;
+  inset: 26px;
+  border: 1.5px solid #c9a77c;
+  outline: 1px solid #c9a77c;
+  outline-offset: -10px;
+}
+.lt-head {
+  text-align: center;
+  font: 600 20px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #8a6a48;
+}
+.lt-seal {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d36446, #8f2f24 72%);
+  box-shadow:
+    0 8px 18px -6px rgba(80, 20, 10, 0.55),
+    inset 0 0 0 7px rgba(255, 210, 190, 0.18),
+    inset 0 -6px 12px rgba(60, 10, 5, 0.35);
+  display: grid;
+  place-items: center;
+  z-index: 3;
+}
+.lt-seal span {
+  font-family: "Pinyon Script", cursive;
+  font-size: 46px;
+  color: #ffe4d4;
+  line-height: 1;
+  margin-top: 6px;
+}
+.lt-seal i {
+  font-style: normal;
+  font-size: 30px;
+  margin: 0 2px;
+}
+.lt-cameo {
+  border-radius: 50%;
+  border: 10px solid #fffaf0;
+  box-shadow:
+    0 0 0 2px #c9a77c,
+    0 18px 30px -14px rgba(70, 40, 20, 0.5);
+}
+.lt-names {
+  text-align: center;
+  font-family: "Pinyon Script", cursive;
+  color: #3b231a;
+  line-height: 1.12;
+}
+.lt-names .amp {
+  color: #b5532f;
+  font-style: normal;
+}
+.lt-where {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  color: #6a4d3a;
+}
+.lt-where .dot {
+  color: #b5532f;
+  margin: 0 0.2em;
+}
+.lt-body {
+  font-family: "Cormorant Garamond", serif;
+  color: #33221a;
+  line-height: 1.32;
+}
+.lt-para + .lt-para {
+  margin-top: 0.7em;
+}
+.lt-label {
+  display: block;
+  font: 600 17px/1.2 "DM Sans", sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #b5532f;
+  margin-bottom: 0.35em;
+}
+.lt-sign {
+  display: block;
+  text-align: right;
+  font-family: "Pinyon Script", cursive;
+  font-size: 1.15em;
+  color: #6a4d3a;
+  margin-top: 0.1em;
+}
+.lt-ps {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  color: #3b231a;
+}
+.lt-ps b {
+  font-family: "Pinyon Script", cursive;
+  font-style: normal;
+  font-weight: 400;
+  color: #b5532f;
+  font-size: 1.25em;
+  margin-right: 0.15em;
+}
+.lt-mark {
+  text-align: center;
+  font: 600 15px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #a8875f;
+}
+
+/* ============================ Polaroid ============================= */
+.dv-card--polaroid {
+  background: #f3e3d6;
+}
+.po-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 520px 380px at 12% 8%, rgba(233, 170, 150, 0.35), transparent 70%),
+    radial-gradient(ellipse 560px 420px at 95% 92%, rgba(214, 160, 130, 0.32), transparent 70%),
+    radial-gradient(ellipse 500px 300px at 85% 30%, rgba(255, 245, 230, 0.6), transparent 70%);
+}
+.po-names {
+  text-align: center;
+  font-family: "Pinyon Script", cursive;
+  color: #3b1f17;
+  line-height: 1.1;
+}
+.po-names .amp {
+  color: #b5532f;
+  font-style: normal;
+}
+.po-where {
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7a5a48;
+}
+.po-where .dot {
+  color: #b5532f;
+  margin: 0 0.4em;
+}
+.po-snap {
+  background: #fffdf8;
+  padding: 24px 24px 0;
+  box-shadow:
+    0 30px 46px -24px rgba(70, 35, 20, 0.6),
+    0 4px 10px rgba(70, 35, 20, 0.12);
+}
+.po-photo {
+  width: 382px;
+  height: 388px;
+  box-shadow: inset 0 0 0 1px rgba(42, 27, 20, 0.12);
+}
+.po-cap {
+  text-align: center;
+  font-family: "Caveat", cursive;
+  font-weight: 500;
+  color: #3b231a;
+  line-height: 1.05;
+}
+.po-tape {
+  position: absolute;
+  left: 150px;
+  top: -24px;
+  width: 140px;
+  height: 46px;
+  background: rgba(226, 170, 150, 0.7);
+  transform: rotate(-4deg);
+  box-shadow: 0 2px 5px rgba(70, 35, 20, 0.12);
+  z-index: 2;
+}
+.po-tape--b {
+  background: rgba(214, 196, 150, 0.72);
+  transform: rotate(5deg);
+}
+.po-note {
+  background: #fffaf0;
+  background-image: repeating-linear-gradient(transparent 0 41px, rgba(120, 90, 70, 0.13) 41px 42px);
+  box-shadow: 0 18px 30px -18px rgba(70, 35, 20, 0.5);
+}
+.po-note::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 10px;
+  background: radial-gradient(circle at 10px -2px, #f3e3d6 7px, transparent 7.5px) 0 0 / 30px 10px repeat-x;
+}
+.po-note-rule {
+  position: absolute;
+  left: 440px;
+  top: 40px;
+  bottom: 40px;
+  border-left: 2px dashed rgba(181, 83, 47, 0.35);
+}
+.po-imp {
+  font-family: "Caveat", cursive;
+  color: #2f1d15;
+  line-height: 1.12;
+}
+.po-label {
+  display: block;
+  font: 600 17px/1.3 "DM Sans", sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b5532f;
+  margin-bottom: 0.25em;
+}
+.po-quote {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  color: #8a3b22;
+}
+
+/* ========================= Pressed Flowers ========================= */
+.dv-card--pressed {
+  background: #f6efe1;
+}
+.pf-paper {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.6), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(140, 120, 80, 0.025) 0 2px, transparent 2px 5px);
+}
+.pf-paper::after {
+  content: "";
+  position: absolute;
+  inset: 28px;
+  border: 1px solid #b9bc9c;
+}
+.pf-kicker {
+  text-align: center;
+  font: 600 18px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: #7f8862;
+}
+.pf-names {
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #3d2c20;
+  line-height: 1.05;
+}
+.pf-names .amp {
+  color: #b0705a;
+}
+.pf-arch {
+  border-radius: 185px 185px 10px 10px;
+  border: 12px solid #fffaf0;
+  box-shadow:
+    0 0 0 1.5px #b9bc9c,
+    0 22px 34px -20px rgba(60, 50, 30, 0.55);
+}
+.pf-tape {
+  background: rgba(186, 196, 160, 0.72);
+  box-shadow: 0 2px 4px rgba(60, 50, 30, 0.12);
+}
+.pf-tape--b {
+  background: rgba(230, 186, 170, 0.75);
+}
+.pf-imp {
+  font-family: "Caveat", cursive;
+  color: #3a2a20;
+  line-height: 1.12;
+  text-align: center;
+}
+.pf-label {
+  display: block;
+  font: 600 16px/1.3 "DM Sans", sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #7f8862;
+  margin-bottom: 0.3em;
+}
+.pf-card {
+  background: #fcf8ee;
+  border: 1.5px solid #8f9470;
+  outline: 1px solid #8f9470;
+  outline-offset: -8px;
+  box-shadow: 0 14px 26px -18px rgba(60, 50, 30, 0.5);
+}
+.pf-card-title {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  top: 22px;
+  font: 600 17px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #5f6747;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #c8c9ae;
+}
+.pf-key {
+  position: absolute;
+  left: 30px;
+  font: 600 16px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8f9470;
+}
+.pf-val {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  color: #2f251c;
+  line-height: 1.15;
+}
+.pf-notes {
+  font-style: italic;
+}
+
+/* ========================= Midnight Romance ========================= */
+.dv-card--midnight {
+  background: radial-gradient(ellipse at 50% 35%, #5a1a2a, #3a0f1b 60%, #2a0912);
+  color: #f6e2dc;
+}
+.md-frame {
+  position: absolute;
+  inset: 34px;
+  border: 1.5px solid rgba(201, 168, 106, 0.75);
+  outline: 1px solid rgba(201, 168, 106, 0.4);
+  outline-offset: -10px;
+}
+.md-kicker {
+  text-align: center;
+  font: 600 18px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.46em;
+  text-transform: uppercase;
+  color: #c9a86a;
+}
+.md-orb {
+  border-radius: 50%;
+  border: 6px solid #c9a86a;
+  box-shadow:
+    0 0 0 10px rgba(201, 168, 106, 0.16),
+    0 0 50px rgba(232, 180, 160, 0.25);
+}
+.md-names {
+  text-align: center;
+  font-family: "Pinyon Script", cursive;
+  color: #f4cfc6;
+  line-height: 1.12;
+}
+.md-names .amp {
+  color: #e8cf98;
+  font-style: normal;
+}
+.md-where {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  color: #e8cf98;
+}
+.md-where .dot {
+  margin: 0 0.3em;
+  font-style: normal;
+  font-size: 0.7em;
+}
+.md-imp {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  color: #f6e2dc;
+  line-height: 1.28;
+  text-align: center;
+}
+.md-label {
+  display: block;
+  font: 600 16px/1.3 "DM Sans", sans-serif;
+  font-style: normal;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #c9a86a;
+  margin-bottom: 0.45em;
+}
+.md-quote {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  color: #fff1ea;
+  line-height: 1.2;
+}
+.md-mark {
+  text-align: center;
+  font-family: "Pinyon Script", cursive;
+  font-size: 30px;
+  color: #c9a86a;
+  line-height: 1;
+}
+
+/* ============================ Editorial ============================ */
+.dv-card--editorial {
+  background: #fbf5e8;
+}
+.ed-frame {
+  position: absolute;
+  inset: 26px;
+  border: 1.5px solid #d9c9ae;
+}
+.ed-mast {
+  display: flex;
+  justify-content: space-between;
+  font: 600 20px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #5c4638;
+}
+.ed-rule {
+  border-top: 2px solid #2a1b14;
+  border-bottom: 1px solid #2a1b14;
+}
+.ed-names {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+  color: #2a1b14;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+.ed-names .amp {
+  color: #b5532f;
+  font-weight: 400;
+}
+.ed-meta {
+  border-top: 1px solid #d9c9ae;
+  border-bottom: 1px solid #d9c9ae;
+}
+.ed-meta small {
+  position: absolute;
+  top: 16px;
+  font: 600 17px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b5532f;
+}
+.ed-val {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.ed-photo {
+  border: 12px solid #fffdf8;
+  box-shadow: 0 18px 30px -16px rgba(42, 27, 20, 0.55);
+}
+.ed-fig {
+  font: 600 15px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8a6f5b;
+}
+.ed-imp {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  line-height: 1.24;
+  color: #2a1b14;
+}
+.ed-label {
+  display: block;
+  font: 600 16px/1.3 "DM Sans", sans-serif;
+  font-style: normal;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #b5532f;
+  margin-bottom: 0.35em;
+}
+.ed-quote {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  color: #5c4638;
+  line-height: 1.15;
+  border-top: 1px solid #d9c9ae;
+}
+.ed-foot {
+  text-align: center;
+  font-family: "Pinyon Script", cursive;
+  font-size: 44px;
+  line-height: 1;
+  color: #2a1b14;
+}
+.ed-foot span {
+  color: #b5532f;
+}
+
+/* ========================== Cinema of Us =========================== */
+.dv-card--cinema {
+  background: #efe1c4;
+  color: #4a1c14;
+}
+.cn-paper {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(140, 90, 40, 0.28)),
+    radial-gradient(ellipse at 20% 10%, rgba(255, 248, 230, 0.6), transparent 50%);
+}
+.cn-frame {
+  position: absolute;
+  inset: 28px;
+  border: 3px solid #6b2a1d;
+  outline: 1px solid #6b2a1d;
+  outline-offset: -10px;
+}
+.cn-billing {
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.cn-billing .amp {
+  font-family: "Playfair Display", serif;
+  color: #a8792f;
+  letter-spacing: 0;
+}
+.cn-present {
+  text-align: center;
+  font: 600 15px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #8a5a3a;
+}
+.cn-still {
+  overflow: hidden;
+  border-radius: 4px;
+  background: #2a140c;
+  box-shadow: 0 20px 36px -20px rgba(60, 20, 10, 0.7);
+}
+.cn-shot img,
+.cn-shot .dv-portrait-art {
+  filter: sepia(0.35) saturate(0.9) contrast(1.05);
+}
+.cn-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(30, 10, 5, 0.55)),
+    linear-gradient(transparent 60%, rgba(30, 10, 5, 0.7));
+}
+.cn-laurel-text {
+  text-align: center;
+  font: 600 13px/1.3 "DM Sans", sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #f3dfb7;
+}
+.cn-laurel-text b {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 24px;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+.cn-title {
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1;
+  color: #6b2a1d;
+}
+.cn-tag {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  color: #4a1c14;
+}
+.cn-review {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  line-height: 1.25;
+  border-top: 1px solid rgba(107, 42, 29, 0.35);
+}
+.cn-stars {
+  display: block;
+  font: 22px/1 "DM Sans", sans-serif;
+  font-style: normal;
+  letter-spacing: 0.25em;
+  color: #a8792f;
+  margin-bottom: 0.35em;
+}
+.cn-by {
+  display: block;
+  font: 600 16px/1.3 "DM Sans", sans-serif;
+  font-style: normal;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8a5a3a;
+  margin-top: 0.4em;
+}
+.cn-credits {
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b2a1d;
+  border-top: 1px solid rgba(107, 42, 29, 0.35);
+}
+
+/* ============================ Film Strip ============================ */
+.dv-card--film {
+  background: #17100b;
+  color: #f2e6cf;
+}
+.fi-holes {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 84px;
+  background-color: #0d0805;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='60'%3E%3Crect x='3' y='10' width='28' height='40' rx='7' fill='%23ecdcc0'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-position: center 0;
+}
+.fi-holes--l {
+  left: 0;
+}
+.fi-holes--r {
+  right: 0;
+}
+.fi-edge {
+  display: flex;
+  justify-content: space-between;
+  font: 500 18px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.2em;
+  color: #e8a33d;
+}
+.fi-kicker {
+  text-align: center;
+  font: 600 18px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: #e8a33d;
+}
+.fi-names {
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  color: #fff3dc;
+}
+.fi-names .amp {
+  color: #e8a33d;
+  text-transform: none;
+}
+.fi-where {
+  text-align: center;
+  color: #cdbb9c;
+}
+.fi-frame {
+  border-radius: 10px;
+  overflow: hidden;
+  outline: 2px solid rgba(232, 163, 61, 0.55);
+  outline-offset: 6px;
+}
+.fi-shot {
+  width: 100%;
+  height: 100%;
+}
+.fi-shot img,
+.fi-shot .dv-portrait-art {
+  filter: sepia(0.3) contrast(1.08) saturate(0.85) brightness(0.95);
+}
+.fi-no {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  font: 600 18px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.14em;
+  color: #f4a030;
+}
+.fi-stamp {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  font: 600 30px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.1em;
+  color: #f4a030;
+  text-shadow: 0 0 10px rgba(244, 160, 48, 0.7);
+}
+.fi-sub {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  line-height: 1.25;
+  color: #f7e9cf;
+}
+.fi-sub b {
+  display: block;
+  font: 600 16px/1.3 "DM Sans", sans-serif;
+  font-style: normal;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e8a33d;
+  margin-bottom: 0.4em;
+}
+.fi-quote {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  color: #fff3dc;
+  line-height: 1.18;
+  border-top: 1px dashed rgba(232, 163, 61, 0.5);
+}
+
+/* ============================= Minimal ============================= */
+.dv-card--minimal {
+  background: #f7f1e5;
+}
+.mi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 600 20px/1 "DM Sans", sans-serif;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #5c4638;
+}
+.mi-logo {
+  font-family: "Pinyon Script", cursive;
+  font-size: 40px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #b5532f;
+}
+.mi-date {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 140px;
+  line-height: 1;
+  color: #b5532f;
+}
+.mi-arch {
+  border-radius: 66px 66px 4px 4px;
+}
+.mi-rule {
+  background: #2a1b14;
+}
+.mi-names {
+  font-family: "Playfair Display", serif;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+.mi-names .amp {
+  color: #b5532f;
+}
+.mi-where b {
+  display: block;
+  font-weight: 600;
+}
+.mi-where span {
+  display: block;
+  color: #5c4638;
+}
+.mi-note {
+  justify-content: flex-start;
+  line-height: 1.42;
+}
+.mi-label {
+  display: block;
+  font: 600 16px/1.3 "DM Sans", sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b5532f;
+  margin-bottom: 0.5em;
+}
+.mi-rule2 {
+  background: #d9c9ae;
+}
+.mi-quote {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  line-height: 1.15;
+}
