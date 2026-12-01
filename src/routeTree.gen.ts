@@ -75,22 +75,9 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/about'
-    | '/create'
-    | '/experience'
-    | '/templates'
-   
-    | '/memory/$id'
+    '/' | '/about' | '/create' | '/experience' | '/templates' | '/memory/$id'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/about'
-    | '/create'
-    | '/experience'
-    | '/templates'
-   
-    | '/memory/$id'
+  to: '/' | '/about' | '/create' | '/experience' | '/templates' | '/memory/$id'
   id:
     | '__root__'
     | '/'
@@ -98,7 +85,6 @@ export interface FileRouteTypes {
     | '/create'
     | '/experience'
     | '/templates'
-   
     | '/memory/$id'
   fileRoutesById: FileRoutesById
 }
