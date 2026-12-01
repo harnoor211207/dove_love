@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Heart } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Template } from "@/lib/memory";
 
 /** Brand is defined once here — change the name/tagline and the whole site follows. */
@@ -121,13 +121,12 @@ export function StudioShell({ children }: { children: ReactNode }) {
             <b>“The Day We Met”</b>
           </div>
           <div className="dv-credit-team">
-            <span>Designed &amp; built by team</span>
+            <span>Team name</span>
             <b>Deploy and pray</b>
           </div>
-          <div className="dv-credit-people">
-            <span>Harnoor Singh</span>
-            <Heart size={14} fill="currentColor" aria-label="and" />
-            <span>Keerat Gujral</span>
+          <div className="dv-credit-members">
+            <span>Team members</span>
+            <b>Harnoor Singh, Keerat Gujral</b>
           </div>
         </div>
         <p className="dv-footer-note">

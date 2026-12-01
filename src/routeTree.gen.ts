@@ -14,7 +14,6 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as CreateRouteImport } from './routes/create'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as TemplatesRouteImport } from './routes/templates'
-import { Route as DevCardsRouteImport } from './routes/dev.cards'
 import { Route as MemoryIdRouteImport } from './routes/memory.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -42,11 +41,6 @@ const TemplatesRoute = TemplatesRouteImport.update({
   path: '/templates',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DevCardsRoute = DevCardsRouteImport.update({
-  id: '/dev/cards',
-  path: '/dev/cards',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const MemoryIdRoute = MemoryIdRouteImport.update({
   id: '/memory/$id',
   path: '/memory/$id',
@@ -59,7 +53,6 @@ export interface FileRoutesByFullPath {
   '/create': typeof CreateRoute
   '/experience': typeof ExperienceRoute
   '/templates': typeof TemplatesRoute
-  '/dev/cards': typeof DevCardsRoute
   '/memory/$id': typeof MemoryIdRoute
 }
 export interface FileRoutesByTo {
@@ -68,7 +61,6 @@ export interface FileRoutesByTo {
   '/create': typeof CreateRoute
   '/experience': typeof ExperienceRoute
   '/templates': typeof TemplatesRoute
-  '/dev/cards': typeof DevCardsRoute
   '/memory/$id': typeof MemoryIdRoute
 }
 export interface FileRoutesById {
@@ -78,7 +70,6 @@ export interface FileRoutesById {
   '/create': typeof CreateRoute
   '/experience': typeof ExperienceRoute
   '/templates': typeof TemplatesRoute
-  '/dev/cards': typeof DevCardsRoute
   '/memory/$id': typeof MemoryIdRoute
 }
 export interface FileRouteTypes {
@@ -89,7 +80,7 @@ export interface FileRouteTypes {
     | '/create'
     | '/experience'
     | '/templates'
-    | '/dev/cards'
+   
     | '/memory/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -98,7 +89,7 @@ export interface FileRouteTypes {
     | '/create'
     | '/experience'
     | '/templates'
-    | '/dev/cards'
+   
     | '/memory/$id'
   id:
     | '__root__'
@@ -107,7 +98,7 @@ export interface FileRouteTypes {
     | '/create'
     | '/experience'
     | '/templates'
-    | '/dev/cards'
+   
     | '/memory/$id'
   fileRoutesById: FileRoutesById
 }
@@ -117,7 +108,6 @@ export interface RootRouteChildren {
   CreateRoute: typeof CreateRoute
   ExperienceRoute: typeof ExperienceRoute
   TemplatesRoute: typeof TemplatesRoute
-  DevCardsRoute: typeof DevCardsRoute
   MemoryIdRoute: typeof MemoryIdRoute
 }
 
@@ -158,13 +148,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TemplatesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dev/cards': {
-      id: '/dev/cards'
-      path: '/dev/cards'
-      fullPath: '/dev/cards'
-      preLoaderRoute: typeof DevCardsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/memory/$id': {
       id: '/memory/$id'
       path: '/memory/$id'
@@ -181,7 +164,6 @@ const rootRouteChildren: RootRouteChildren = {
   CreateRoute: CreateRoute,
   ExperienceRoute: ExperienceRoute,
   TemplatesRoute: TemplatesRoute,
-  DevCardsRoute: DevCardsRoute,
   MemoryIdRoute: MemoryIdRoute,
 }
 export const routeTree = rootRouteImport

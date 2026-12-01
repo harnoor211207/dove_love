@@ -1067,6 +1067,9 @@
   color: #fff3e6;
   line-height: 1.1;
 }
+.dv-credit-members b {
+  font-size: 26px;
+}
 .dv-credit-team b {
   font-family: var(--script);
   font-weight: 400;
@@ -1079,7 +1082,11 @@
   justify-content: center;
   gap: 12px !important;
 }
+.dv-credit-people {
+  flex-wrap: wrap;
+}
 .dv-credit-people span {
+  white-space: nowrap;
   font-family: var(--serif);
   font-size: 24px;
   font-weight: 500;
@@ -1842,6 +1849,11 @@
   }
   .dv-credit-people {
     justify-content: flex-start;
+  }
+  .dv-imp-flower,
+  .dv-gallery-lav,
+  .dv-gallery-fern {
+    display: none;
   }
   .dv-final-bq {
     width: 180px;

@@ -186,7 +186,7 @@ export function KeepsakeCard({
             </g>
           </Deco>
           <div className="lt-mark" style={at(0, 1284, 1080, 30)}>
-            kept with Dove
+            kept with <span className="brand">Dove</span>
           </div>
         </>
       )}
@@ -393,7 +393,7 @@ export function KeepsakeCard({
           <div className="ed-frame" />
           <div className="ed-mast" style={at(86, 66, 908, 30)}>
             <span>The Day We Met</span>
-            <span>A Dove Keepsake · Nº 01</span>
+            <span>A <span className="brand">Dove</span> keepsake · Nº 01</span>
           </div>
           <div className="ed-rule" style={at(86, 108, 908, 7)} />
           <Fit min={48} max={150} className="ed-names" box={at(86, 136, 908, 262)}>
@@ -443,7 +443,7 @@ export function KeepsakeCard({
             <Names a={m.nameA} b={m.nameB} />
           </Fit>
           <div className="cn-present" style={at(0, 148, 1080, 28)}>
-            A Dove Pictures presentation
+            A <span className="brand">Dove</span> Pictures presentation
           </div>
           <div className="cn-still" style={at(90, 192, 900, 520)}>
             <Portrait photo={pa} name={m.nameA} palette="terra" className="cn-shot" style={at(0, 0, 449, 520)} />
@@ -485,7 +485,7 @@ export function KeepsakeCard({
           <div className="fi-holes fi-holes--l" />
           <div className="fi-holes fi-holes--r" />
           <div className="fi-edge" style={at(124, 34, 832, 24)}>
-            <span>DOVE 400</span>
+            <span>Dove 400</span>
             <span>▸ 12</span>
             <span>12A</span>
             <span>35MM</span>
@@ -519,7 +519,7 @@ export function KeepsakeCard({
           </Fit>
           <div className="fi-edge" style={at(124, 1292, 832, 24)}>
             <span>▸ 13</span>
-            <span>DOVE 400</span>
+            <span>Dove 400</span>
             <span>13A</span>
           </div>
         </>

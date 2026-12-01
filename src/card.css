@@ -939,3 +939,19 @@
 .po-corner {
   opacity: 0.75;
 }
+
+/* The brand is always written "Dove" — never upper-cased by a label style. */
+.dv-card .brand {
+  font-family: "Pinyon Script", cursive;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.55em;
+  line-height: 0;
+  vertical-align: -0.08em;
+  color: #b5532f;
+  padding: 0 0.1em;
+}
+.fi-edge span {
+  text-transform: none;
+}
